@@ -1,0 +1,267 @@
+# ================================
+# English Language Configuration
+# ================================
+
+# General messages
+general:
+  prefix: "&8[&6JorcenLootChests&8] "
+  no-permission: "&cYou don't have permission to do that!"
+  player-only: "&cThis command can only be used by players!"
+  invalid-player: "&cPlayer '%player%' not found!"
+  config-reloaded: "&aConfiguration files reloaded successfully!"
+  plugin-reloaded: "&aPlugin reloaded successfully!"
+
+# Command messages
+commands:
+  # Main command help
+  help:
+    - "&8&m                                                  "
+    - "&6&lJorcenLootChests &8- &7v%version%"
+    - "&8&m                                                  "
+    - "&e/lootchest help &8- &7Show this help menu"
+    - "&e/lootchest give <type> [amount] [player] &8- &7Give loot chest"
+    - "&e/lootchest remove &8- &7Remove loot chest"
+    - "&e/lootchest list &8- &7List all chest locations"
+    - "&e/lootchest info &8- &7Get chest information"
+    - "&e/lootchest reload &8- &7Reload configurations"
+    - "&e/lootchest stats [player] &8- &7View statistics"
+    - "&e/lootchest forcerespawn <type> &8- &7Force chest respawn"
+    - "&e/lootchest cleanup &8- &7Clean old database entries"
+    - "&e/lootchest gui &8- &7Open admin GUI"
+    - "&e/lootchest cost <type> <cost> &8- &7Set chest cost"
+    - "&8&m                                                  "
+
+  # Give command
+  give:
+    success: "&aGave &e%amount% &a%type% chest(s) to &e%player%&a!"
+    invalid-type: "&cInvalid chest type! Available types: %types%"
+    invalid-amount: "&cInvalid amount! Must be a positive number."
+    inventory-full: "&cPlayer's inventory is full!"
+
+  # Remove command
+  remove:
+    success: "&aLoot chest removed successfully!"
+    no-chest: "&cYou're not looking at a loot chest!"
+    instruction: "&7Look at a loot chest and run this command again."
+
+  # List command
+  list:
+    header: "&6&lLoot Chests &8(&e%count%&8)"
+    entry: "&7%world% &8(&e%x%&8, &e%y%&8, &e%z%&8) &8- &e%type% &8- &a%status%"
+    footer: "&7Total: &e%count% &7chest(s)"
+    empty: "&cNo loot chests found!"
+
+  # Info command
+  info:
+    header: "&6&lChest Information"
+    type: "&7Type: &e%type%"
+    location: "&7Location: &e%world% (%x%, %y%, %z%)"
+    status: "&7Status: &e%status%"
+    respawn-time: "&7Respawn Time: &e%time%"
+    cooldown: "&7Cooldown: &e%time%"
+    cost: "&7Cost: &e%cost%"
+    permission: "&7Permission: &e%permission%"
+    uses: "&7Uses: &e%current%/%max%"
+    no-chest: "&cYou're not looking at a loot chest!"
+
+  # Stats command
+  stats:
+    header: "&6&lStatistics &8- &e%player%"
+    total-opens: "&7Total Opens: &e%count%"
+    common-opens: "&7Common Opens: &e%count%"
+    rare-opens: "&7Rare Opens: &e%count%"
+    epic-opens: "&7Epic Opens: &e%count%"
+    legendary-opens: "&7Legendary Opens: &e%count%"
+    last-reward: "&7Last Reward: &e%reward%"
+    money-spent: "&7Money Spent: &e%amount%"
+    footer: "&8Since: &7%date%"
+
+  # Force respawn command
+  forcerespawn:
+    success: "&aForced respawn of all &e%type% &achests!"
+    invalid-type: "&cInvalid chest type! Available types: %types%"
+    count: "&7Respawned &e%count% &7chest(s)."
+
+  # Cleanup command
+  cleanup:
+    success: "&aDatabase cleanup completed!"
+    entries-removed: "&7Removed &e%count% &7old entries."
+
+  # Cost command
+  cost:
+    success: "&aSet cost of &e%type% &achests to &e%cost%&a!"
+    invalid-type: "&cInvalid chest type! Available types: %types%"
+    invalid-cost: "&cInvalid cost! Must be a non-negative number."
+
+# Chest interaction messages
+chest:
+  # Opening messages
+  opening: "&7Opening chest..."
+  opened: "&aChest opened successfully!"
+
+  # Error messages
+  no-permission: "&cYou don't have permission to open this chest!"
+  on-cooldown: "&cYou must wait &e%time% &cbefore opening another chest!"
+  insufficient-funds: "&cYou need &e%cost% &cto open this chest!"
+  max-uses-reached: "&cThis chest has reached its maximum uses!"
+  chest-unavailable: "&cThis chest is currently unavailable!"
+  inventory-full: "&cYour inventory is full! Make some space first."
+
+  # Status messages
+  available: "&a&lAVAILABLE"
+  cooldown: "&c&lCOOLDOWN: &r&c%time%"
+  respawning: "&e&lRESPAWNING: &r&e%time%"
+  unavailable: "&c&lUNAVAILABLE"
+
+  # Respawn messages
+  respawn-notification: "&6A &e%type% &6chest has respawned nearby!"
+  respawn-broadcast: "&6&l[!] &eA &6%type% &echest has respawned in &6%world%&e!"
+
+# Animation messages
+animation:
+  starting: "&7&oSpinning the wheel of fortune..."
+  revealing: "&a&oRevealing your reward..."
+
+# Reward messages
+rewards:
+  # General reward messages
+  received: "&aYou received: &e%reward%"
+  rarity-common: "&f&lCOMMON REWARD!"
+  rarity-rare: "&9&lRARE REWARD!"
+  rarity-epic: "&5&lEPIC REWARD!"
+  rarity-legendary: "&6&lLEGENDARY REWARD!"
+  rarity-mythic: "&c&lMYTHIC REWARD!"
+
+  # Broadcast messages
+  broadcast-epic: "&5%player% &7obtained an &5Epic &7reward from a loot chest!"
+  broadcast-legendary: "&6&l[LEGENDARY!] &e%player% &7obtained a legendary reward: &6%reward%"
+  broadcast-mythic: "&c&l[MYTHIC!!!] &4%player% &7obtained a mythic reward: &c%reward% &4Amazing!"
+
+  # Money rewards
+  money-received: "&aYou received &e%amount% &acoins!"
+
+# GUI messages
+gui:
+  # Main GUI
+  main-title: "&6&lJorcenLootChests Admin"
+
+  # Chest management GUI
+  chest-management-title: "&6&lChest Management"
+
+  # Statistics GUI
+  stats-title: "&6&lPlayer Statistics"
+
+  # Rewards GUI
+  rewards-title: "&6&lReward Preview"
+
+  # Items
+  items:
+    chest-list:
+      name: "&e&lChest List"
+      lore:
+        - "&7View all chest locations"
+        - "&7and their status"
+        - ""
+        - "&aClick to open!"
+
+    player-stats:
+      name: "&b&lPlayer Statistics"
+      lore:
+        - "&7View player statistics"
+        - "&7and opening history"
+        - ""
+        - "&aClick to open!"
+
+    reward-preview:
+      name: "&d&lReward Previews"
+      lore:
+        - "&7Preview possible rewards"
+        - "&7from each chest type"
+        - ""
+        - "&aClick to open!"
+
+    settings:
+      name: "&c&lSettings"
+      lore:
+        - "&7Configure plugin settings"
+        - "&7and chest types"
+        - ""
+        - "&aClick to open!"
+
+    reload-config:
+      name: "&a&lReload Config"
+      lore:
+        - "&7Reload all configuration"
+        - "&7files from disk"
+        - ""
+        - "&eClick to reload!"
+
+    cleanup-database:
+      name: "&c&lCleanup Database"
+      lore:
+        - "&7Remove old entries"
+        - "&7from the database"
+        - ""
+        - "&cClick to cleanup!"
+
+# Error messages
+errors:
+  database-error: "&cDatabase error occurred! Check console for details."
+  config-error: "&cConfiguration error! Check console for details."
+  permission-error: "&cInsufficient permissions!"
+  unknown-error: "&cAn unknown error occurred! Please contact an administrator."
+
+# Time formatting
+time:
+  years: "%d year(s)"
+  months: "%d month(s)"
+  weeks: "%d week(s)"
+  days: "%d day(s)"
+  hours: "%d hour(s)"
+  minutes: "%d minute(s)"
+  seconds: "%d second(s)"
+
+# Economic messages
+economy:
+  balance: "&7Balance: &e%balance%"
+  transaction-success: "&aTransaction completed successfully!"
+  insufficient-funds: "&cInsufficient funds! You need &e%cost%&c."
+  cost-deducted: "&7Cost deducted: &e%cost%"
+
+# Hologram messages
+holograms:
+  # Hologram lines for chest status
+  available-lines:
+    - "%type%"
+    - "&aClick to open!"
+    - "&7Cost: &e%cost%"
+    - "&a&lAVAILABLE"
+
+  cooldown-lines:
+    - "%type%"
+    - "&cOn cooldown"
+    - "&cWait: &e%time%"
+
+  respawn-lines:
+    - "%type%"
+    - "&eRespawning..."
+    - "&eTime: &c%time%"
+
+# Placeholder messages (for PlaceholderAPI)
+placeholders:
+  no-data: "No data"
+  never: "Never"
+  none: "None"
+
+# Update checker messages
+update:
+  available: "&aA new update is available! &7(v%version%)"
+  download: "&7Download: &e%url%"
+  up-to-date: "&7Plugin is up to date!"
+
+# Startup messages
+startup:
+  enabled: "&aJorcenLootChests has been enabled!"
+  disabled: "&cJorcenLootChests has been disabled!"
+  dependency-found: "&7Found dependency: &a%dependency%"
+  dependency-missing: "&7Optional dependency not found: &c%dependency%"

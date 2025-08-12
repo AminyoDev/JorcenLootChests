@@ -1,0 +1,148 @@
+name: JorcenLootChests
+version: ${project.version}
+main: dev.aminyo.jorcenlootchests.JorcenLootChests
+api-version: 1.13
+author: Jorcen
+description: Advanced Loot Chests Plugin with Hypixel-style animations
+website: dev.aminyo
+load: POSTWORLD
+
+depend: []
+softdepend: [Vault, PlaceholderAPI, DecentHolograms]
+
+commands:
+  lootchest:
+    description: Main loot chest command
+    usage: /<command> <subcommand>
+    permission: lootchests.admin
+    aliases: [lc, lootchests, jlc]
+
+permissions:
+  # Admin permissions
+  lootchests.admin:
+    description: Full admin access
+    default: op
+    children:
+      - lootchests.admin.give
+      - lootchests.admin.remove
+      - lootchests.admin.reload
+      - lootchests.admin.stats
+      - lootchests.admin.forcerespawn
+      - lootchests.admin.cleanup
+      - lootchests.admin.gui
+      - lootchests.admin.bypass
+
+  lootchests.admin.give:
+    description: Give loot chests
+    default: op
+
+  lootchests.admin.remove:
+    description: Remove loot chests
+    default: op
+
+  lootchests.admin.reload:
+    description: Reload configurations
+    default: op
+
+  lootchests.admin.stats:
+    description: View statistics
+    default: op
+
+  lootchests.admin.forcerespawn:
+    description: Force chest respawn
+    default: op
+
+  lootchests.admin.cleanup:
+    description: Clean database
+    default: op
+
+  lootchests.admin.gui:
+    description: Access admin GUI
+    default: op
+
+  lootchests.admin.bypass:
+    description: Bypass cooldowns and costs
+    default: op
+
+  # Player permissions
+  lootchests.player:
+    description: Basic player access
+    default: true
+    children:
+      - lootchests.open
+      - lootchests.info
+
+  lootchests.open:
+    description: Open loot chests
+    default: true
+
+  lootchests.info:
+    description: View chest info
+    default: true
+
+  # Chest type permissions
+  lootchests.open.common:
+    description: Open common chests
+    default: true
+
+  lootchests.open.rare:
+    description: Open rare chests
+    default: true
+
+  lootchests.open.epic:
+    description: Open epic chests
+    default: false
+
+  lootchests.open.legendary:
+    description: Open legendary chests
+    default: false
+
+  # VIP permissions
+  lootchests.vip:
+    description: VIP perks
+    default: false
+    children:
+      - lootchests.cooldown.bypass.25
+      - lootchests.cost.discount.25
+
+  lootchests.premium:
+    description: Premium perks
+    default: false
+    children:
+      - lootchests.cooldown.bypass.50
+      - lootchests.cost.discount.50
+      - lootchests.open.epic
+
+  lootchests.ultimate:
+    description: Ultimate perks
+    default: false
+    children:
+      - lootchests.cooldown.bypass.75
+      - lootchests.cost.discount.75
+      - lootchests.open.legendary
+
+  # Cooldown bypass permissions
+  lootchests.cooldown.bypass.25:
+    description: 25% cooldown reduction
+    default: false
+
+  lootchests.cooldown.bypass.50:
+    description: 50% cooldown reduction
+    default: false
+
+  lootchests.cooldown.bypass.75:
+    description: 75% cooldown reduction
+    default: false
+
+  # Cost discount permissions
+  lootchests.cost.discount.25:
+    description: 25% cost discount
+    default: false
+
+  lootchests.cost.discount.50:
+    description: 50% cost discount
+    default: false
+
+  lootchests.cost.discount.75:
+    description: 75% cost discount
+    default: false

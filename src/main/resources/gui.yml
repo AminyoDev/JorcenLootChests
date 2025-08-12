@@ -1,0 +1,291 @@
+# ================================
+# GUI Configuration
+# ================================
+
+# Global GUI settings
+global:
+  # Default GUI size (rows, 1-6)
+  default-size: 6
+
+  # Update interval for dynamic content (ticks)
+  update-interval: 20
+
+  # Close GUI when player moves too far
+  close-on-move: true
+  max-distance: 10.0
+
+  # Enable GUI sounds
+  sounds:
+    enabled: true
+    click: "UI_BUTTON_CLICK"
+    open: "BLOCK_CHEST_OPEN"
+    close: "BLOCK_CHEST_CLOSE"
+    error: "ENTITY_VILLAGER_NO"
+    success: "ENTITY_EXPERIENCE_ORB_PICKUP"
+
+# Animation GUI (chest opening animation)
+animation-gui:
+  title: "&6&lLoot Chest - Opening..."
+  size: 3
+
+  # Layout (9x3 = 27 slots, 0-26)
+  # Slot 13 is center where animation happens
+  animation-slot: 13
+
+  # Filler items
+  filler:
+    enabled: true
+    material: "BLACK_STAINED_GLASS_PANE"
+    name: " "
+
+  # Border items
+  border:
+    enabled: true
+    material: "GRAY_STAINED_GLASS_PANE"
+    name: " "
+    slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+
+  # Animation items (shown during spinning)
+  animation-items:
+    - material: "COAL"
+      name: "&f?"
+    - material: "IRON_INGOT"
+      name: "&f?"
+    - material: "GOLD_INGOT"
+      name: "&f?"
+    - material: "DIAMOND"
+      name: "&f?"
+    - material: "EMERALD"
+      name: "&f?"
+    - material: "NETHERITE_INGOT"
+      name: "&f?"
+
+  # Final reward display
+  reward-display:
+    # Time to show final reward before closing (ticks)
+    display-time: 60
+
+    # Particles around final reward
+    particles:
+      enabled: true
+      type: "FIREWORK"
+      amount: 10
+
+# Admin GUI
+admin-gui:
+  title: "&6&lJorcenLootChests - Admin Panel"
+  size: 6
+
+  items:
+    # Chest list item
+    chest-list:
+      slot: 10
+      material: "CHEST"
+      name: "&e&lChest Management"
+      lore:
+        - "&7Manage all loot chests"
+        - "&7in the world"
+        - ""
+        - "&aLeft-click: &7View chest list"
+        - "&cRight-click: &7Remove chest tool"
+      enchanted: false
+
+    # Player stats item
+    player-stats:
+      slot: 12
+      material: "PLAYER_HEAD"
+      name: "&b&lPlayer Statistics"
+      lore:
+        - "&7View detailed player"
+        - "&7statistics and history"
+        - ""
+        - "&aClick to open!"
+      skull-owner: "MHF_Question"
+
+    # Reward previews item
+    reward-previews:
+      slot: 14
+      material: "ENCHANTED_BOOK"
+      name: "&d&lReward Previews"
+      lore:
+        - "&7Preview all possible"
+        - "&7rewards from chests"
+        - ""
+        - "&aClick to view!"
+
+    # Settings item
+    settings:
+      slot: 16
+      material: "REDSTONE"
+      name: "&c&lPlugin Settings"
+      lore:
+        - "&7Configure plugin"
+        - "&7settings and options"
+        - ""
+        - "&aClick to configure!"
+
+    # Database management
+    database:
+      slot: 28
+      material: "BOOK"
+      name: "&6&lDatabase Management"
+      lore:
+        - "&7Manage plugin database"
+        - "&7and cleanup old data"
+        - ""
+        - "&aLeft-click: &7View stats"
+        - "&cRight-click: &7Cleanup"
+
+    # Reload config
+    reload:
+      slot: 30
+      material: "EMERALD"
+      name: "&a&lReload Configuration"
+      lore:
+        - "&7Reload all config files"
+        - "&7and refresh settings"
+        - ""
+        - "&aClick to reload!"
+
+    # Force respawn
+    force-respawn:
+      slot: 32
+      material: "CLOCK"
+      name: "&e&lForce Respawn"
+      lore:
+        - "&7Force respawn all"
+        - "&7or specific chest types"
+        - ""
+        - "&aClick to select!"
+
+    # Give chest tool
+    give-chest:
+      slot: 34
+      material: "DIAMOND_SWORD"
+      name: "&b&lGive Chest Tool"
+      lore:
+        - "&7Get the chest placement"
+        - "&7tool for creating chests"
+        - ""
+        - "&aClick to receive!"
+      enchanted: true
+
+    # Close item
+    close:
+      slot: 49
+      material: "BARRIER"
+      name: "&c&lClose"
+      lore:
+        - "&7Close this menu"
+        - ""
+        - "&cClick to close!"
+
+# Chest list GUI
+chest-list-gui:
+  title: "&6&lChest Management - Page %page%"
+  size: 6
+
+  # Items per page
+  items-per-page: 28
+
+  # Navigation items
+  navigation:
+    previous-page:
+      slot: 45
+      material: "ARROW"
+      name: "&a&lPrevious Page"
+      lore:
+        - "&7Go to page %page%"
+        - ""
+        - "&aClick to navigate!"
+
+    next-page:
+      slot: 53
+      material: "ARROW"
+      name: "&a&lNext Page"
+      lore:
+        - "&7Go to page %page%"
+        - ""
+        - "&aClick to navigate!"
+
+    back:
+      slot: 49
+      material: "DARK_OAK_DOOR"
+      name: "&c&lBack"
+      lore:
+        - "&7Return to admin panel"
+        - ""
+        - "&cClick to go back!"
+
+  # Chest item template
+  chest-item:
+    # Material changes based on chest type
+    name: "&e%type% Chest"
+    lore:
+      - "&7Location: &e%world% (%x%, %y%, %z%)"
+      - "&7Status: %status%"
+      - "&7Respawn: &e%respawn%"
+      - "&7Uses: &e%uses%/%max-uses%"
+      - ""
+      - "&aLeft-click: &7Teleport to chest"
+      - "&eRight-click: &7Force respawn"
+      - "&cShift+Right-click: &7Remove chest"
+
+# Player stats GUI
+player-stats-gui:
+  title: "&b&lPlayer Statistics - %player%"
+  size: 5
+
+  items:
+    # Player head
+    player-head:
+      slot: 13
+      material: "PLAYER_HEAD"
+      name: "&b&l%player%"
+      lore:
+        - "&7Statistics for this player"
+        - ""
+        - "&7Total Opens: &e%total-opens%"
+        - "&7Money Spent: &e%money-spent%"
+        - "&7Last Reward: &e%last-reward%"
+      skull-owner: "%player%"
+
+    # Common stats
+    common-stats:
+      slot: 20
+      material: "CHEST"
+      name: "&f&lCommon Chests"
+      lore:
+        - "&7Opens: &e%opens%"
+        - "&7Success Rate: &e%rate%"
+        - "&7Last Open: &e%last%"
+
+    # Rare stats
+    rare-stats:
+      slot: 22
+      material: "TRAPPED_CHEST"
+      name: "&9&lRare Chests"
+      lore:
+        - "&7Opens: &e%opens%"
+        - "&7Success Rate: &e%rate%"
+        - "&7Last Open: &e%last%"
+
+    # Epic stats
+    epic-stats:
+      slot: 24
+      material: "ENDER_CHEST"
+      name: "&5&lEpic Chests"
+      lore:
+        - "&7Opens: &e%opens%"
+        - "&7Success Rate: &e%rate%"
+        - "&7Last Open: &e%last%"
+
+    # Legendary stats
+    legendary-stats:
+      slot: 26
+      material: "SHULKER_BOX"
+      name: "&6&lLegendary Chests"
+      lore:
+        - "&7Opens: &e%opens%"
+        - "&7Success Rate: &e%rate%"
+        - "&7Last Open: &e%last%"

@@ -450,4 +450,289 @@ reward-pools:
             - "LOOTING:3"
         effects:
           particles: "TOTEM"
-          sound: "ITEM_TOTEM_
+          sound: "ITEM_TOTEM_USE"
+          firework: true
+          firework-colors: ["GOLD", "RED"]
+          lightning: true
+          broadcast: true
+          broadcast-message: "&6&l[LEGENDARY!] &e%player% &7obtained &6&lExcalibur&7!"
+
+      money_huge:
+        type: "COMMAND"
+        weight: 150
+        rarity: "LEGENDARY"
+        commands:
+          - "eco give %player% 10000"
+        display-item:
+          material: "EMERALD_BLOCK"
+          name: "&e$10,000"
+          lore:
+            - "&7A fortune!"
+            - "&6Legendary reward"
+        effects:
+          particles: "TOTEM"
+          sound: "ENTITY_PLAYER_LEVELUP"
+          firework: true
+          broadcast: true
+
+      custom_legendary:
+        type: "COMMAND"
+        weight: 50
+        rarity: "LEGENDARY"
+        commands:
+          - "give %player% minecraft:nether_star 3"
+          - "give %player% minecraft:totem_of_undying 2"
+          - "lp user %player% permission set legendary.perks true"
+          - "title %player% title {\"text\":\"LEGENDARY!\",\"color\":\"gold\",\"bold\":true}"
+          - "title %player% subtitle {\"text\":\"You are now legendary!\",\"color\":\"yellow\"}"
+        display-item:
+          material: "NETHER_STAR"
+          name: "&6&lLegendary Package"
+          lore:
+            - "&7Ultimate rewards package"
+            - "&6Legendary reward"
+        effects:
+          particles: "TOTEM"
+          sound: "UI_TOAST_CHALLENGE_COMPLETE"
+          firework: true
+          lightning: true
+          broadcast: true
+          broadcast-message: "&6&l[LEGENDARY!] &e%player% &7received the &6&lLegendary Package&7!"
+
+      beacon_with_items:
+        type: "ITEM"
+        weight: 70
+        rarity: "LEGENDARY"
+        items:
+          - material: "BEACON"
+            amount: 1
+            name: "&6&lBeacon of Legends"
+            lore:
+              - "&7A powerful beacon"
+              - "&6Legendary reward"
+          - material: "IRON_BLOCK"
+            amount: 9
+            name: "&fIron Blocks"
+          - material: "EMERALD_BLOCK"
+            amount: 4
+            name: "&aEmerald Blocks"
+        display-item:
+          material: "BEACON"
+          name: "&6&lBeacon Package"
+          lore:
+            - "&7Beacon with building blocks"
+            - "&6Legendary reward"
+
+      elytra_ultimate:
+        type: "ITEM"
+        weight: 40
+        rarity: "LEGENDARY"
+        item:
+          material: "ELYTRA"
+          amount: 1
+          name: "&6&lWings of the Gods"
+          lore:
+            - "&7Divine wings that never break"
+            - "&6Legendary reward"
+          enchantments:
+            - "UNBREAKING:3"
+            - "MENDING:1"
+        effects:
+          particles: "TOTEM"
+          sound: "ENTITY_ENDER_DRAGON_FLAP"
+          firework: true
+          lightning: true
+          broadcast: true
+
+      trident:
+        type: "ITEM"
+        weight: 30
+        rarity: "LEGENDARY"
+        item:
+          material: "TRIDENT"
+          amount: 1
+          name: "&6&lPoseidon's Trident"
+          lore:
+            - "&7The weapon of the sea god"
+            - "&6Legendary reward"
+          enchantments:
+            - "LOYALTY:3"
+            - "CHANNELING:1"
+            - "UNBREAKING:3"
+            - "MENDING:1"
+        effects:
+          particles: "TOTEM"
+          sound: "ENTITY_LIGHTNING_BOLT_THUNDER"
+          firework: true
+          lightning: true
+          broadcast: true
+
+      ultimate_tools:
+        type: "ITEM"
+        weight: 90
+        rarity: "LEGENDARY"
+        items:
+          - material: "NETHERITE_PICKAXE"
+            amount: 1
+            name: "&6&lGod Pickaxe"
+            enchantments:
+              - "EFFICIENCY:5"
+              - "FORTUNE:3"
+              - "UNBREAKING:3"
+              - "MENDING:1"
+            lore:
+              - "&7Mines everything instantly"
+              - "&6Legendary reward"
+          - material: "NETHERITE_AXE"
+            amount: 1
+            name: "&6&lGod Axe"
+            enchantments:
+              - "EFFICIENCY:5"
+              - "FORTUNE:3"
+              - "UNBREAKING:3"
+              - "MENDING:1"
+            lore:
+              - "&7Chops wood like butter"
+              - "&6Legendary reward"
+          - material: "NETHERITE_SHOVEL"
+            amount: 1
+            name: "&6&lGod Shovel"
+            enchantments:
+              - "EFFICIENCY:5"
+              - "FORTUNE:3"
+              - "UNBREAKING:3"
+              - "MENDING:1"
+            lore:
+              - "&7Digs at light speed"
+              - "&6Legendary reward"
+        display-item:
+          material: "NETHERITE_PICKAXE"
+          name: "&6&lGod Tool Set"
+          lore:
+            - "&7The ultimate tool collection"
+            - "&6Legendary reward"
+
+      experience_ultimate:
+        type: "COMMAND"
+        weight: 120
+        rarity: "LEGENDARY"
+        commands:
+          - "xp give %player% 10000"
+        display-item:
+          material: "EXPERIENCE_BOTTLE"
+          name: "&a10,000 XP"
+          lore:
+            - "&7Ultimate experience boost"
+            - "&6Legendary reward"
+        effects:
+          particles: "TOTEM"
+          sound: "ENTITY_PLAYER_LEVELUP"
+
+      mending_books:
+        type: "ITEM"
+        weight: 60
+        rarity: "LEGENDARY"
+        item:
+          material: "ENCHANTED_BOOK"
+          amount: 5
+          name: "&6&lMending Books"
+          lore:
+            - "&7Five mending books"
+            - "&6Legendary reward"
+          enchantments:
+            - "MENDING:1"
+
+  # Mythic chest rewards (custom example)
+  mythic_rewards:
+    total-weight: 1000
+
+    rewards:
+      creative_items:
+        type: "COMMAND"
+        weight: 200
+        rarity: "MYTHIC"
+        commands:
+          - "give %player% minecraft:barrier 64"
+          - "give %player% minecraft:command_block 16"
+          - "give %player% minecraft:structure_void 32"
+        display-item:
+          material: "COMMAND_BLOCK"
+          name: "&c&lCreative Package"
+          lore:
+            - "&7Rare creative-only items"
+            - "&cMythic reward"
+
+      ultimate_package:
+        type: "COMMAND"
+        weight: 100
+        rarity: "MYTHIC"
+        commands:
+          - "eco give %player% 100000"
+          - "xp give %player% 50000"
+          - "lp user %player% parent add owner"
+          - "give %player% minecraft:dragon_egg 1"
+          - "give %player% minecraft:elytra 1 {Enchantments:[{id:mending,lvl:1},{id:unbreaking,lvl:3}]}"
+        display-item:
+          material: "DRAGON_EGG"
+          name: "&c&lUltimate Mythic Package"
+          lore:
+            - "&7The ultimate reward"
+            - "&cMythic reward"
+        effects:
+          particles: "EXPLOSION_HUGE"
+          sound: "UI_TOAST_CHALLENGE_COMPLETE"
+          firework: true
+          firework-colors: ["RED", "BLACK", "WHITE"]
+          lightning: true
+          broadcast: true
+          broadcast-message: "&c&l[MYTHIC!!!] &4%player% &7received the &c&lUltimate Package&7! &c&lIncredible!"
+
+# Rarity settings
+rarities:
+  COMMON:
+    color: "&f"
+    display-name: "Common"
+    broadcast: false
+
+  RARE:
+    color: "&9"
+    display-name: "Rare"
+    broadcast: false
+
+  EPIC:
+    color: "&5"
+    display-name: "Epic"
+    broadcast: true
+    broadcast-message: "&5%player% &7obtained an &5Epic &7reward: &5%reward%"
+
+  LEGENDARY:
+    color: "&6"
+    display-name: "Legendary"
+    broadcast: true
+    broadcast-message: "&6&l[LEGENDARY!] &e%player% &7obtained: &6%reward%"
+
+  MYTHIC:
+    color: "&c"
+    display-name: "Mythic"
+    broadcast: true
+    broadcast-message: "&c&l[MYTHIC!!!] &4%player% &7obtained: &c%reward% &4&lAmazing!"
+
+# Global reward settings
+reward-settings:
+  # Enable reward previews in GUI
+  enable-previews: true
+
+  # Maximum items that can be given at once
+  max-items-per-reward: 64
+
+  # Enable automatic inventory management
+  auto-inventory-management: true
+
+  # What to do when player inventory is full
+  full-inventory-action: "DROP"  # DROP, DENY, STORE
+
+  # Enable reward history tracking
+  track-history: true
+
+  # Maximum history entries per player
+  max-history-entries: 100

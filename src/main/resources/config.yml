@@ -1,0 +1,232 @@
+# ================================
+# JorcenLootChests Configuration
+# ================================
+
+# Plugin settings
+plugin:
+  # Enable debug mode for detailed logging
+  debug: false
+  # Language file (without .yml extension)
+  language: "en-language"
+  # Prefix for all messages+
+  prefix: "&8[&6JorcenLootChests&8] "
+  # Update checker
+  update-checker:
+    enabled: true
+    notify-admins: true
+  # Metrics
+  metrics:
+    enabled: true
+
+# Database configuration
+database:
+  # Database type: SQLITE or MYSQL
+  type: "SQLITE"
+  # SQLite settings (used if type is SQLITE)
+  sqlite:
+    file: "lootchests.db"
+  # MySQL settings (used if type is MYSQL)
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "lootchests"
+    username: "username"
+    password: "password"
+    # Connection pool settings
+    pool:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  # Auto cleanup old data (days)
+  cleanup:
+    enabled: true
+    days: 30
+
+# Animation settings
+animations:
+  # Enable animations
+  enabled: true
+  # Animation duration (ticks) - 20 ticks = 1 second
+  duration: 60
+  # Spin speed (items per tick during fast phase)
+  spin-speed: 3
+  # Slowdown duration (ticks before revealing final reward)
+  slowdown-duration: 20
+  # Sound effects
+  sounds:
+    enabled: true
+    # Sounds during animation
+    spinning: "BLOCK_NOTE_BLOCK_PLING"
+    slowdown: "BLOCK_NOTE_BLOCK_BASS"
+    reveal: "ENTITY_PLAYER_LEVELUP"
+    # Volume and pitch
+    volume: 1.0
+    pitch: 1.0
+
+  # Particle effects
+  particles:
+    enabled: true
+    # Particles during animation
+    spinning: "ENCHANTMENT_TABLE"
+    reveal: "FIREWORK"
+    # Amount of particles
+    amount: 10
+    # Particle speed
+    speed: 0.1
+
+# Chest settings
+chests:
+  # Global chest settings
+  global:
+    # Enable chest placement by players
+    player-placement: false
+    # Enable chest breaking protection
+    break-protection: true
+    # Enable explosion protection
+    explosion-protection: true
+    # Enable chest interaction logging
+    interaction-logging: true
+    # Broadcast rare rewards to server
+    broadcast-rewards:
+      enabled: true
+      minimum-rarity: "EPIC"
+
+  # Auto-respawn settings
+  respawn:
+    # Enable auto-respawn
+    enabled: true
+
+    # Respawn notification radius (blocks)
+    notification-radius: 32
+
+    # Respawn effects
+    effects:
+      particles: "EXPLOSION_LARGE"
+      sound: "ENTITY_WITHER_SPAWN"
+      lightning: false
+
+# Hologram settings
+holograms:
+  # Enable holograms
+  enabled: true
+  # Hologram height offset above chest
+  height-offset: 2.0
+  # Update interval (ticks)
+  update-interval: 20
+  # Show chest type in hologram
+  show-type: true
+  # Show respawn timer
+  show-timer: true
+  # Show player count (if multiple players can open)
+  show-players: false
+
+# Economy settings
+economy:
+  # Enable economy integration (requires Vault)
+  enabled: true
+  # Currency symbol
+  currency-symbol: "$"
+  # Default costs for chest types (0 = free)
+  costs:
+    common: 0
+    rare: 100
+    epic: 500
+    legendary: 1000
+
+# Cooldown settings
+cooldowns:
+  # Enable cooldowns
+  enabled: true
+
+  # Global cooldown (seconds) - applies to all chests
+  global: 0
+
+  # Per-player cooldowns (seconds)
+  per-player:
+    common: 300      # 5 minutes
+    rare: 900        # 15 minutes
+    epic: 1800       # 30 minutes
+    legendary: 3600  # 1 hour
+
+  # Bypass cooldown permissions
+  bypass-permissions:
+    - "lootchests.cooldown.bypass.25"  # 25% reduction
+    - "lootchests.cooldown.bypass.50"  # 50% reduction
+    - "lootchests.cooldown.bypass.75"  # 75% reduction
+
+# GUI settings
+gui:
+  # Enable GUI interfaces
+  enabled: true
+  # Default GUI size (rows)
+  default-size: 6
+  # Update interval for dynamic GUIs (ticks)
+  update-interval: 20
+  # Close GUI on reward claim
+  close-on-claim: true
+
+# PlaceholderAPI placeholders
+placeholders:
+  # Enable PlaceholderAPI integration
+  enabled: true
+
+  # Available placeholders:
+  # %lootchests_chests_total% - Total chests in world
+  # %lootchests_chests_available% - Available chests
+  # %lootchests_player_opens% - Player's total opens
+  # %lootchests_player_cooldown_<type>% - Player's cooldown for chest type
+  # %lootchests_player_last_reward% - Player's last reward
+
+# Integration settings
+integrations:
+  # WorldGuard integration
+  worldguard:
+    enabled: true
+    # Check region permissions for chest placement
+    check-placement: true
+    # Required flag for chest interaction
+    required-flag: "chest-access"
+
+  # GriefPrevention integration
+  griefprevention:
+    enabled: true
+    # Check claim permissions
+    check-claims: true
+
+  # Towny integration
+  towny:
+    enabled: true
+    # Check town permissions
+    check-towns: true
+
+# Performance settings
+performance:
+  # Async database operations
+  async-database: true
+
+  # Cache settings
+  cache:
+    # Cache size (number of entries)
+    size: 1000
+    # Cache duration (minutes)
+    duration: 30
+
+  # Batch operations
+  batch:
+    # Batch size for database operations
+    size: 100
+    # Batch interval (ticks)
+    interval: 200
+
+# Backup settings
+backup:
+  # Enable automatic backups
+  enabled: false
+  # Backup interval (hours)
+  interval: 24
+  # Backup location
+  location: "backups/"
+  # Keep backups (days)
+  keep-days: 7

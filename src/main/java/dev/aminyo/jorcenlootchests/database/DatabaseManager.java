@@ -1,12 +1,11 @@
-package com.jorcen.lootchests.database;
+package dev.aminyo.jorcenlootchests.database;
 
-import com.jorcen.lootchests.JorcenLootChests;
-import com.jorcen.lootchests.models.ChestData;
-import com.jorcen.lootchests.models.PlayerStats;
-import com.jorcen.lootchests.models.RewardHistory;
-import com.jorcen.lootchests.utils.Logger;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
+import dev.aminyo.jorcenlootchests.JorcenLootChests;
+import dev.aminyo.jorcenlootchests.models.ChestData;
+import dev.aminyo.jorcenlootchests.models.PlayerStats;
+import dev.aminyo.jorcenlootchests.models.RewardHistory;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.configuration.file.FileConfiguration;
