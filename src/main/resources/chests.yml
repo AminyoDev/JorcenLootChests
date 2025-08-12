@@ -1,0 +1,242 @@
+# ================================
+# Chest Types Configuration
+# ================================
+
+# Chest type definitions
+chest-types:
+  # Common chest
+  common:
+    # Display name
+    display-name: "&fCommon Chest"
+    
+    # Material for chest block
+    material: "CHEST"
+    
+    # Permission required to open
+    permission: "lootchests.open.common"
+    
+    # Cost to open (requires economy)
+    cost: 0
+    
+    # Cooldown (seconds) - overrides global cooldown
+    cooldown: 300
+    
+    # Respawn time (seconds)
+    respawn-time: 300
+    
+    # Maximum uses before respawn (-1 = infinite)
+    max-uses: 1
+    
+    # Reward pool to use
+    reward-pool: "common_rewards"
+    
+    # Hologram lines (supports color codes and placeholders)
+    hologram:
+      - "&f&lCommon Chest"
+      - "&7Click to open!"
+      - "&8Cost: &aFree"
+      - "%status%"
+    
+    # Animation settings (overrides global)
+    animation:
+      enabled: true
+      duration: 40
+      particles: "ENCHANTMENT_TABLE"
+      sound: "BLOCK_CHEST_OPEN"
+    
+    # Effects when opened
+    effects:
+      particles: "SPELL_WITCH"
+      sound: "BLOCK_CHEST_OPEN"
+      lightning: false
+      firework: false
+  
+  # Rare chest
+  rare:
+    display-name: "&9Rare Chest"
+    material: "TRAPPED_CHEST"
+    permission: "lootchests.open.rare"
+    cost: 100
+    cooldown: 900
+    respawn-time: 900
+    max-uses: 1
+    reward-pool: "rare_rewards"
+    
+    hologram:
+      - "&9&lRare Chest"
+      - "&7Click to open!"
+      - "&8Cost: &6$100"
+      - "%status%"
+    
+    animation:
+      enabled: true
+      duration: 50
+      particles: "PORTAL"
+      sound: "BLOCK_CHEST_OPEN"
+    
+    effects:
+      particles: "DRAGON_BREATH"
+      sound: "BLOCK_CHEST_OPEN"
+      lightning: false
+      firework: false
+  
+  # Epic chest
+  epic:
+    display-name: "&5Epic Chest"
+    material: "ENDER_CHEST"
+    permission: "lootchests.open.epic"
+    cost: 500
+    cooldown: 1800
+    respawn-time: 1800
+    max-uses: 1
+    reward-pool: "epic_rewards"
+    
+    hologram:
+      - "&5&lEpic Chest"
+      - "&7Click to open!"
+      - "&8Cost: &6$500"
+      - "%status%"
+    
+    animation:
+      enabled: true
+      duration: 60
+      particles: "END_ROD"
+      sound: "BLOCK_ENDER_CHEST_OPEN"
+    
+    effects:
+      particles: "FIREWORK"
+      sound: "BLOCK_ENDER_CHEST_OPEN"
+      lightning: true
+      firework: true
+      firework-colors: ["PURPLE", "PINK"]
+  
+  # Legendary chest
+  legendary:
+    display-name: "&6&lLegendary Chest"
+    material: "SHULKER_BOX"
+    permission: "lootchests.open.legendary"
+    cost: 1000
+    cooldown: 3600
+    respawn-time: 3600
+    max-uses: 1
+    reward-pool: "legendary_rewards"
+    
+    hologram:
+      - "&6&lLEGENDARY CHEST"
+      - "&7Click to open!"
+      - "&8Cost: &6$1,000"
+      - "%status%"
+    
+    animation:
+      enabled: true
+      duration: 80
+      particles: "TOTEM"
+      sound: "BLOCK_SHULKER_BOX_OPEN"
+    
+    effects:
+      particles: "TOTEM"
+      sound: "ENTITY_WITHER_SPAWN"
+      lightning: true
+      firework: true
+      firework-colors: ["GOLD", "ORANGE", "RED"]
+      broadcast: true
+      broadcast-message: "&6&l[!] &e%player% &7has opened a &6&lLegendary Chest&7!"
+
+  # Custom chest example - you can add more!
+  mythic:
+    display-name: "&c&lMythic Chest"
+    material: "BEACON"
+    permission: "lootchests.open.mythic"
+    cost: 5000
+    cooldown: 7200
+    respawn-time: 7200
+    max-uses: 1
+    reward-pool: "mythic_rewards"
+    
+    hologram:
+      - "&c&lMYTHIC CHEST"
+      - "&7The ultimate treasure!"
+      - "&8Cost: &6$5,000"
+      - "%status%"
+    
+    animation:
+      enabled: true
+      duration: 100
+      particles: "DRAGON_BREATH"
+      sound: "ENTITY_DRAGON_FIREBALL_EXPLODE"
+    
+    effects:
+      particles: "EXPLOSION_HUGE"
+      sound: "ENTITY_DRAGON_FIREBALL_EXPLODE"
+      lightning: true
+      firework: true
+      firework-colors: ["RED", "BLACK", "WHITE"]
+      broadcast: true
+      broadcast-message: "&c&l[!!!] &4%player% &7has opened a &c&lMYTHIC CHEST&7! &c&lIncredible!"
+
+# Hologram status messages
+hologram-status:
+  available: "&a&lAVAILABLE"
+  cooldown: "&c&lCOOLDOWN: &r&c%time%"
+  no-permission: "&c&lNO PERMISSION"
+  insufficient-funds: "&c&lINSUFFICIENT FUNDS"
+  respawning: "&e&lRESPAWNING: &r&e%time%"
+
+# Global chest settings that apply to all types
+global-settings:
+  # Prevent non-admin players from breaking chests
+  protect-from-breaking: true
+  
+  # Prevent explosions from damaging chests
+  protect-from-explosions: true
+  
+  # Require players to sneak to open chests (prevents accidental opening)
+  require-sneak: false
+  
+  # Show particles around chests
+  ambient-particles:
+    enabled: true
+    interval: 100  # ticks between particle effects
+    particle: "ENCHANTMENT_TABLE"
+    amount: 3
+  
+  # Log all chest interactions to console
+  log-interactions: true
+  
+  # Enable chest interaction in adventure mode
+  allow-adventure-mode: true
+  
+  # Distance players can be from chest to open it
+  interaction-distance: 5.0
+
+# World-specific settings
+world-settings:
+  # Enable chests only in specific worlds
+  enabled-worlds:
+    - "world"
+    - "world_nether"
+    - "world_the_end"
+  
+  # Disable chests in specific worlds
+  disabled-worlds: []
+  
+  # Per-world chest limits
+  world-limits:
+    world: 100
+    world_nether: 50
+    world_the_end: 25
+
+# Region-based restrictions (requires WorldGuard)
+region-settings:
+  # Enable region restrictions
+  enabled: false
+  
+  # Allowed regions for chest placement
+  allowed-regions:
+    - "spawn"
+    - "marketplace"
+  
+  # Forbidden regions
+  forbidden-regions:
+    - "pvp"
+    - "prison"

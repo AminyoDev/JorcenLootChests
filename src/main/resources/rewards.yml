@@ -1,0 +1,453 @@
+# ================================
+# Rewards Configuration
+# ================================
+
+# Reward pools for different chest types
+reward-pools:
+  
+  # Common chest rewards
+  common_rewards:
+    # Total weight (sum of all individual weights)
+    total-weight: 1000
+    
+    # Individual rewards
+    rewards:
+      # Item rewards
+      coal:
+        type: "ITEM"
+        weight: 200
+        rarity: "COMMON"
+        item:
+          material: "COAL"
+          amount: 16
+          name: "&fCoal Bundle"
+          lore:
+            - "&7A bundle of coal for fuel"
+            - "&8Common reward"
+        effects:
+          particles: "SMOKE_NORMAL"
+          sound: "ENTITY_ITEM_PICKUP"
+      
+      iron_ingot:
+        type: "ITEM"
+        weight: 150
+        rarity: "COMMON"
+        item:
+          material: "IRON_INGOT"
+          amount: 8
+          name: "&fIron Ingots"
+          lore:
+            - "&7Useful iron ingots"
+            - "&8Common reward"
+        effects:
+          particles: "SMOKE_NORMAL"
+          sound: "ENTITY_ITEM_PICKUP"
+      
+      wheat:
+        type: "ITEM"
+        weight: 180
+        rarity: "COMMON"
+        item:
+          material: "WHEAT"
+          amount: 24
+          name: "&fWheat Bundle"
+          lore:
+            - "&7Fresh wheat for farming"
+            - "&8Common reward"
+      
+      # Command rewards
+      money_small:
+        type: "COMMAND"
+        weight: 250
+        rarity: "COMMON"
+        commands:
+          - "eco give %player% 50"
+        display-item:
+          material: "GOLD_NUGGET"
+          name: "&e$50"
+          lore:
+            - "&7A small amount of money"
+            - "&8Common reward"
+        effects:
+          particles: "VILLAGER_HAPPY"
+          sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+      
+      experience:
+        type: "COMMAND"
+        weight: 220
+        rarity: "COMMON"
+        commands:
+          - "xp give %player% 10"
+        display-item:
+          material: "EXPERIENCE_BOTTLE"
+          name: "&a10 XP"
+          lore:
+            - "&7Experience points"
+            - "&8Common reward"
+  
+  # Rare chest rewards
+  rare_rewards:
+    total-weight: 1000
+    
+    rewards:
+      diamond:
+        type: "ITEM"
+        weight: 100
+        rarity: "RARE"
+        item:
+          material: "DIAMOND"
+          amount: 3
+          name: "&9Rare Diamonds"
+          lore:
+            - "&7Precious diamonds"
+            - "&9Rare reward"
+        effects:
+          particles: "SPELL_MOB"
+          sound: "BLOCK_ANVIL_LAND"
+      
+      enchanted_book:
+        type: "ITEM"
+        weight: 120
+        rarity: "RARE"
+        item:
+          material: "ENCHANTED_BOOK"
+          amount: 1
+          name: "&9Enchanted Book"
+          lore:
+            - "&7A randomly enchanted book"
+            - "&9Rare reward"
+          enchantments:
+            - "EFFICIENCY:3"
+            - "UNBREAKING:2"
+        effects:
+          particles: "ENCHANTMENT_TABLE"
+          sound: "BLOCK_ENCHANTMENT_TABLE_USE"
+      
+      iron_sword:
+        type: "ITEM"
+        weight: 80
+        rarity: "RARE"
+        item:
+          material: "IRON_SWORD"
+          amount: 1
+          name: "&9Warrior's Blade"
+          lore:
+            - "&7A sharp iron sword"
+            - "&9Rare reward"
+          enchantments:
+            - "SHARPNESS:2"
+            - "UNBREAKING:1"
+      
+      money_medium:
+        type: "COMMAND"
+        weight: 200
+        rarity: "RARE"
+        commands:
+          - "eco give %player% 200"
+        display-item:
+          material: "GOLD_INGOT"
+          name: "&e$200"
+          lore:
+            - "&7A decent amount of money"
+            - "&9Rare reward"
+      
+      kit_tools:
+        type: "COMMAND"
+        weight: 150
+        rarity: "RARE"
+        commands:
+          - "kit tools %player%"
+        display-item:
+          material: "DIAMOND_PICKAXE"
+          name: "&9Tool Kit"
+          lore:
+            - "&7A set of useful tools"
+            - "&9Rare reward"
+      
+      permission_temp:
+        type: "COMMAND"
+        weight: 100
+        rarity: "RARE"
+        commands:
+          - "lp user %player% permission set some.temp.permission true 1h"
+        display-item:
+          material: "PAPER"
+          name: "&9Temporary VIP"
+          lore:
+            - "&7VIP permissions for 1 hour"
+            - "&9Rare reward"
+      
+      multiple_items:
+        type: "ITEM"
+        weight: 250
+        rarity: "RARE"
+        items:  # Multiple items in one reward
+          - material: "EMERALD"
+            amount: 5
+            name: "&a5 Emeralds"
+          - material: "GOLD_INGOT"
+            amount: 10
+            name: "&e10 Gold Ingots"
+          - material: "REDSTONE"
+            amount: 32
+            name: "&cRedstone Dust"
+        display-item:
+          material: "CHEST"
+          name: "&9Resource Bundle"
+          lore:
+            - "&7Multiple valuable resources"
+            - "&9Rare reward"
+  
+  # Epic chest rewards
+  epic_rewards:
+    total-weight: 1000
+    
+    rewards:
+      netherite_scrap:
+        type: "ITEM"
+        weight: 50
+        rarity: "EPIC"
+        item:
+          material: "NETHERITE_SCRAP"
+          amount: 2
+          name: "&5Netherite Scraps"
+          lore:
+            - "&7Rare netherite material"
+            - "&5Epic reward"
+        effects:
+          particles: "DRAGON_BREATH"
+          sound: "BLOCK_BEACON_ACTIVATE"
+          firework: true
+          firework-colors: ["PURPLE", "PINK"]
+      
+      diamond_armor:
+        type: "ITEM"
+        weight: 80
+        rarity: "EPIC"
+        items:
+          - material: "DIAMOND_HELMET"
+            amount: 1
+            name: "&5Guardian Helmet"
+            enchantments:
+              - "PROTECTION:3"
+              - "UNBREAKING:2"
+          - material: "DIAMOND_CHESTPLATE"
+            amount: 1
+            name: "&5Guardian Chestplate"
+            enchantments:
+              - "PROTECTION:3"
+              - "UNBREAKING:2"
+        display-item:
+          material: "DIAMOND_CHESTPLATE"
+          name: "&5Guardian Armor Set"
+          lore:
+            - "&7Powerful diamond armor"
+            - "&5Epic reward"
+      
+      elytra:
+        type: "ITEM"
+        weight: 30
+        rarity: "EPIC"
+        item:
+          material: "ELYTRA"
+          amount: 1
+          name: "&5Wings of Freedom"
+          lore:
+            - "&7Allows you to glide through the air"
+            - "&5Epic reward"
+          enchantments:
+            - "UNBREAKING:3"
+            - "MENDING:1"
+        effects:
+          particles: "FIREWORK"
+          sound: "ENTITY_ENDER_DRAGON_FLAP"
+          firework: true
+          broadcast: true
+          broadcast-message: "&5%player% &7obtained &5Wings of Freedom &7from an Epic Chest!"
+      
+      money_large:
+        type: "COMMAND"
+        weight: 200
+        rarity: "EPIC"
+        commands:
+          - "eco give %player% 1000"
+        display-item:
+          material: "GOLD_BLOCK"
+          name: "&e$1,000"
+          lore:
+            - "&7A large sum of money"
+            - "&5Epic reward"
+      
+      custom_commands:
+        type: "COMMAND"
+        weight: 150
+        rarity: "EPIC"
+        commands:
+          - "give %player% minecraft:beacon 1"
+          - "title %player% title {\"text\":\"EPIC REWARD!\",\"color\":\"light_purple\"}"
+          - "title %player% subtitle {\"text\":\"You got a Beacon!\",\"color\":\"white\"}"
+        display-item:
+          material: "BEACON"
+          name: "&5Beacon of Power"
+          lore:
+            - "&7A powerful beacon block"
+            - "&5Epic reward"
+      
+      shulker_box:
+        type: "ITEM"
+        weight: 100
+        rarity: "EPIC"
+        item:
+          material: "SHULKER_BOX"
+          amount: 1
+          name: "&5Portable Storage"
+          lore:
+            - "&7A shulker box for portable storage"
+            - "&5Epic reward"
+      
+      enchanted_golden_apple:
+        type: "ITEM"
+        weight: 40
+        rarity: "EPIC"
+        item:
+          material: "ENCHANTED_GOLDEN_APPLE"
+          amount: 3
+          name: "&5Golden Apples of Power"
+          lore:
+            - "&7Enchanted golden apples"
+            - "&5Epic reward"
+      
+      experience_massive:
+        type: "COMMAND"
+        weight: 120
+        rarity: "EPIC"
+        commands:
+          - "xp give %player% 1000"
+        display-item:
+          material: "EXPERIENCE_BOTTLE"
+          name: "&a1,000 XP"
+          lore:
+            - "&7Massive experience boost"
+            - "&5Epic reward"
+      
+      end_portal_frame:
+        type: "ITEM"
+        weight: 20
+        rarity: "EPIC"
+        item:
+          material: "END_PORTAL_FRAME"
+          amount: 1
+          name: "&5End Portal Frame"
+          lore:
+            - "&7A rare end portal frame"
+            - "&5Epic reward"
+        effects:
+          particles: "PORTAL"
+          sound: "BLOCK_END_PORTAL_SPAWN"
+          firework: true
+          broadcast: true
+      
+      dragon_egg:
+        type: "ITEM"
+        weight: 10
+        rarity: "EPIC"
+        item:
+          material: "DRAGON_EGG"
+          amount: 1
+          name: "&5Dragon Egg"
+          lore:
+            - "&7The legendary dragon egg"
+            - "&5Epic reward"
+        effects:
+          particles: "DRAGON_BREATH"
+          sound: "ENTITY_ENDER_DRAGON_GROWL"
+          firework: true
+          lightning: true
+          broadcast: true
+          broadcast-message: "&5&l[EPIC!] &d%player% &7found the &5Dragon Egg&7!"
+  
+  # Legendary chest rewards
+  legendary_rewards:
+    total-weight: 1000
+    
+    rewards:
+      netherite_armor:
+        type: "ITEM"
+        weight: 100
+        rarity: "LEGENDARY"
+        items:
+          - material: "NETHERITE_HELMET"
+            amount: 1
+            name: "&6&lLegendary Crown"
+            enchantments:
+              - "PROTECTION:4"
+              - "UNBREAKING:3"
+              - "MENDING:1"
+            lore:
+              - "&7The crown of legends"
+              - "&6Legendary reward"
+          - material: "NETHERITE_CHESTPLATE"
+            amount: 1
+            name: "&6&lLegendary Chestplate"
+            enchantments:
+              - "PROTECTION:4"
+              - "UNBREAKING:3"
+              - "MENDING:1"
+            lore:
+              - "&7Armor of the gods"
+              - "&6Legendary reward"
+          - material: "NETHERITE_LEGGINGS"
+            amount: 1
+            name: "&6&lLegendary Leggings"
+            enchantments:
+              - "PROTECTION:4"
+              - "UNBREAKING:3"
+              - "MENDING:1"
+            lore:
+              - "&7Legs of power"
+              - "&6Legendary reward"
+          - material: "NETHERITE_BOOTS"
+            amount: 1
+            name: "&6&lLegendary Boots"
+            enchantments:
+              - "PROTECTION:4"
+              - "UNBREAKING:3"
+              - "MENDING:1"
+            lore:
+              - "&7Boots of eternity"
+              - "&6Legendary reward"
+        display-item:
+          material: "NETHERITE_CHESTPLATE"
+          name: "&6&lLegendary Armor Set"
+          lore:
+            - "&7The ultimate protection"
+            - "&6Legendary reward"
+        effects:
+          particles: "TOTEM"
+          sound: "UI_TOAST_CHALLENGE_COMPLETE"
+          firework: true
+          firework-colors: ["GOLD", "ORANGE"]
+          lightning: true
+          broadcast: true
+          broadcast-message: "&6&l[LEGENDARY!] &e%player% &7obtained the &6&lLegendary Armor Set&7!"
+      
+      netherite_sword:
+        type: "ITEM"
+        weight: 80
+        rarity: "LEGENDARY"
+        item:
+          material: "NETHERITE_SWORD"
+          amount: 1
+          name: "&6&lExcalibur"
+          lore:
+            - "&7The sword of kings"
+            - "&6Legendary reward"
+          enchantments:
+            - "SHARPNESS:5"
+            - "UNBREAKING:3"
+            - "MENDING:1"
+            - "FIRE_ASPECT:2"
+            - "LOOTING:3"
+        effects:
+          particles: "TOTEM"
+          sound: "ITEM_TOTEM_
